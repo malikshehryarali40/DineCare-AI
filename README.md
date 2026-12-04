@@ -1,77 +1,184 @@
-# DineCare AI
+# 🍽️ DineCare AI
+### Restaurant Customer Support & Feedback Intelligence System
 
-**Restaurant Customer Support & Feedback Intelligence System**
+<p align="center">
 
-DineCare AI uses LangChain and Groq to analyze restaurant customer feedback, classify sentiment and complaint category, estimate urgency, recommend safe next steps, and draft an empathetic customer response.
+**AI-Powered Restaurant Feedback Analysis & Customer Support**
 
-## Features
+[🚀 Live Demo](https://dinecare-ai-78w4srzsqzzg9sdag4zuzv.streamlit.app/)
 
-- Dashboard with feedback totals and priority metrics
-- AI feedback classification with structured output
-- Sentiment, category, customer intent, urgency score (1–5)
-- Policy-aware recommended actions and customer response generation
-- CSV feedback history with customer ID search and download
-- Analytics charts for sentiment, complaint categories, and urgency
-- Management review guidance for higher-urgency complaints
+</p>
 
-## Project files
+---
 
-- `app.py` — Streamlit user interface
-- `dinecare_workflow.py` — LangChain/Groq workflow and CSV functions
-- `requirements.txt` — Python dependencies
-- `dinecare_feedback_history.csv` — feedback history file
+## 🌐 Live Application
 
-## Run locally
+**Try DineCare AI:**  
+https://dinecare-ai-78w4srzsqzzg9sdag4zuzv.streamlit.app/
 
-1. Install Python 3.10 or newer.
-2. Create and activate a virtual environment (recommended).
-3. Install dependencies:
+DineCare AI is an intelligent restaurant customer support and feedback analysis system built using LangChain and Groq. It analyzes customer feedback, identifies sentiment and complaint categories, calculates urgency scores, recommends appropriate actions, and generates empathetic customer responses.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+## ✨ Key Features
 
-4. Set your Groq API key as an environment variable.
+- **Dashboard:** Overview of customer feedback and complaint priorities.
+- **AI Feedback Classification:** Automatically identifies complaint categories using structured AI output.
+- **Sentiment Analysis:** Classifies feedback as Positive, Negative, or Neutral.
+- **Urgency Assessment:** Assigns an urgency score from 1 to 5.
+- **Customer Intent Detection:** Identifies the customer's primary concern.
+- **Smart Recommendations:** Suggests policy-aware actions for restaurant management.
+- **AI Response Generation:** Creates professional and empathetic customer responses.
+- **Feedback History:** Stores and displays customer feedback records using CSV.
+- **Customer Search:** Search feedback records using Customer ID.
+- **Analytics Dashboard:** Visualizes sentiment, complaint categories, and urgency distributions.
 
-   macOS/Linux:
+## 🛠️ Technology Stack
 
-   ```bash
-   export GROQ_API_KEY="your_groq_api_key"
-   ```
+| Technology | Purpose |
+|---|---|
+| Python | Core development |
+| LangChain | AI workflow and chain orchestration |
+| Groq API | Large Language Model integration |
+| GPT-OSS-20B | AI-powered analysis and response generation |
+| Pydantic | Structured AI output validation |
+| Streamlit | Interactive web application |
+| Pandas | Feedback data management |
+| CSV | Feedback history storage |
 
-   Windows PowerShell:
+## 📁 Project Structure
 
-   ```powershell
-   $env:GROQ_API_KEY="your_groq_api_key"
-   ```
+```text
+DineCare-AI/
+│
+├── app.py
+├── dinecare_workflow.py
+├── requirements.txt
+├── dinecare_feedback_history.csv
+├── README.md
+└── .gitignore
+```
 
-5. Start the application:
+## ⚙️ Installation & Local Setup
 
-   ```bash
-   streamlit run app.py
-   ```
+### 1. Clone the Repository
 
-## Deploy on Streamlit Community Cloud
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-1. Upload these project files to a GitHub repository.
-2. Open https://share.streamlit.io/ and sign in with GitHub.
-3. Select **Create app**, choose your repository and branch.
-4. Set the main file path to `app.py`.
-5. Deploy the app.
-6. Open the deployed app's **Settings → Secrets** and add:
+### 2. Navigate to Project Directory
 
-   ```toml
-   GROQ_API_KEY = "your_groq_api_key"
-   ```
+```bash
+cd DineCare-AI
+```
 
-7. Save the secret and reboot the app if required.
+### 3. Install Dependencies
 
-**Security:** Never put your Groq API key in `app.py`, `README.md`, a CSV file, or a public GitHub repository. Use Streamlit Secrets for deployment.
+```bash
+pip install -r requirements.txt
+```
 
-## Feedback data persistence
+### 4. Configure Groq API Key
 
-The app reads and writes `dinecare_feedback_history.csv` in its project directory. Streamlit Community Cloud's local filesystem is not guaranteed to be permanent; files written by the running app may be lost after a restart or redeployment. Download the CSV regularly if you need a backup. For long-term shared persistence, connect a persistent database or storage service.
+Set your Groq API key as an environment variable.
 
-## Important note
+**macOS / Linux:**
 
-DineCare AI provides recommendations and draft responses. It does not authorize refunds, compensation, discounts, or replacements. Staff/management must review such decisions.
+```bash
+export GROQ_API_KEY="your_groq_api_key"
+```
+
+**Windows PowerShell:**
+
+```powershell
+$env:GROQ_API_KEY="your_groq_api_key"
+```
+
+### 5. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+## ☁️ Deployment on Streamlit Community Cloud
+
+DineCare AI is deployed using Streamlit Community Cloud.
+
+To deploy your own version:
+
+1. Upload the project files to a GitHub repository.
+2. Visit [Streamlit Community Cloud](https://share.streamlit.io/).
+3. Sign in using your GitHub account.
+4. Select **Create App**.
+5. Choose your repository and `main` branch.
+6. Set the main file path to `app.py`.
+7. Click **Deploy**.
+
+### Configure Streamlit Secrets
+
+Open your deployed application's Settings → Secrets and add:
+
+```toml
+GROQ_API_KEY = "your_groq_api_key"
+```
+
+Save the configuration and reboot the application if required.
+
+**Security:** Never upload your actual API key to GitHub or expose it in source code.
+
+## 📊 Feedback Analysis Workflow
+
+1. Restaurant staff enters a Customer ID and customer feedback.
+2. LangChain processes the feedback through the AI classification workflow.
+3. Structured output identifies:
+   - Complaint category
+   - Customer sentiment
+   - Customer intent
+   - Urgency score
+   - Feedback summary
+4. The system determines complaint priority.
+5. Restaurant policies are checked.
+6. A recommended management action is generated.
+7. An empathetic customer response is drafted.
+8. The processed feedback is saved in CSV history.
+
+## 🛡️ Responsible AI & Policy Handling
+
+DineCare AI is designed to support restaurant staff rather than replace management decisions.
+
+- Refunds require management review.
+- Duplicate payments must be verified.
+- Compensation and replacement decisions require appropriate staff review.
+- The system does not independently approve refunds, discounts, or compensation.
+- AI-generated recommendations should be reviewed by authorized restaurant staff.
+
+## 💾 Data Storage
+
+Customer feedback records are stored in `dinecare_feedback_history.csv`.
+
+The application supports:
+- Saving analyzed feedback.
+- Searching records by Customer ID.
+- Viewing previous customer complaints.
+- Downloading feedback history as a CSV file.
+
+**Note:** Streamlit Community Cloud's local filesystem is not guaranteed to persist across restarts or redeployments. Download feedback records regularly for backup. A persistent database or external storage service is recommended for long-term production use.
+
+## 🎯 Project Objective
+
+The objective of DineCare AI is to improve restaurant customer support by using Artificial Intelligence and Natural Language Processing concepts to understand customer feedback, identify urgent complaints, support management decisions, and generate professional customer responses.
+
+## 👨‍💻 Developed With
+
+**DineCare AI — Restaurant Customer Support & Feedback Intelligence System**
+
+Built using Python, LangChain, Groq, and Streamlit.
+
+---
+
+### 🚀 Live Demo
+
+**[Launch DineCare AI Application](https://dinecare-ai-78w4srzsqzzg9sdag4zuzv.streamlit.app/)**
+
+
